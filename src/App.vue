@@ -3,6 +3,7 @@ import { useNewsStore } from '@/stores/newsStore.js'
 import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
 import NewsItem from '@/components/NewsItem.vue'
+import OfflineNotifyer from '@/components/OfflineNotifyer.vue'
 
 const newsStore = useNewsStore()
 const { allNews } = storeToRefs(newsStore)
@@ -25,6 +26,7 @@ onMounted(() => {
   <main>
     <NewsItem v-for="news in allNews" :key="news.id" :newsItem="news" />
   </main>
+  <OfflineNotifyer />
 </template>
 
 <style scoped>

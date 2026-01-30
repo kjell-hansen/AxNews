@@ -6,7 +6,7 @@ export const useNewsStore = defineStore('news', () => {
 
   async function fetchNews() {
     try {
-      const response = await fetch('/src/assets/data.xml')
+      const response = await fetch('https://alandsradio.ax/service/tv/articles')
       const xmlText = await response.text()
       const news = await parseXmlData(xmlText)
       allNews.value = news

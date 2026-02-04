@@ -7,20 +7,6 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-<<<<<<< HEAD
-  plugins: [vue(), vueDevTools()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:8053/api', // PHP devserver
-        changeOrigin: true,
-      },
-=======
   plugins: [
     vue(),
     VitePWA({
@@ -102,7 +88,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
->>>>>>> 5709006 (Appen fungerar offline)
     },
   },
 })

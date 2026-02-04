@@ -9,6 +9,7 @@ const newsStore = useNewsStore()
 const { allNews } = storeToRefs(newsStore)
 
 onMounted(() => {
+  newsStore.init()
   newsStore.fetchNews()
 })
 </script>

@@ -16,8 +16,8 @@ onUnmounted(() => {
   window.removeEventListener('offline', isOffline)
 })
 
-watch(isOffline(), (offline) => {
-  console.log('Online-status ändrades:', offline)
+watch(offline, (o) => {
+  console.log('Online-status ändrades:', o)
 })
 </script>
 

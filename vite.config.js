@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/~kjell/axnews/',
   plugins: [
     vue(),
     VitePWA({
@@ -88,6 +89,14 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  server: {
+    proxy: {
+      '/~kjell/axnews/api': {
+        target: 'http://localhost:8053/api', // PHP devserver
+        changeOrigin: true,
+      },
     },
   },
 })

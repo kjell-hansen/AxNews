@@ -11,6 +11,9 @@ export const useNewsStore = defineStore('news', () => {
       (a, b) => new Date(b.date) - new Date(a.date),
     )
     setupActiveSync()
+    if (navigator.onLine) {
+      await syncNews()
+    }
   }
 
   async function fetchNews() {
@@ -28,7 +31,7 @@ export const useNewsStore = defineStore('news', () => {
   function setupActiveSync() {
     // Kör när nätet återkommer
     window.addEventListener('online', async () => {
-      console.log('Browser is online. Syncing news now.')
+///      console.log('Browser is online. Syncing news now.')
       await syncNews()
       allNews.value = (await indexedDBService.getAllNews()).sort(
         (a, b) => new Date(b.date) - new Date(a.date),

@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { getLastSync } from '@/core/syncState.js'
 
 const offline = ref(!navigator.onLine)
 
@@ -17,13 +18,16 @@ onUnmounted(() => {
 })
 
 watch(offline, (o) => {
-  console.log('Online-status ändrades:', o)
+  //  console.log('Online-status ändrades:', o)
 })
 </script>
 
 <template>
   <div v-if="offline">
-    <p>Du är för närvarande offline. Innehållet på sidan är cachat</p>
+    <p>
+      Du är för närvarande offline.<br />
+      Innehållet på sidan uppdaterades senast {{ new Date(getLastSync()).toLocaleString() }}
+    </p>
   </div>
 </template>
 

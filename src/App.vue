@@ -1,29 +1,58 @@
 <script setup>
 import { useNewsStore } from '@/stores/newsStore.js'
 import { storeToRefs } from 'pinia'
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import NewsItem from '@/components/NewsItem.vue'
 import OfflineNotifyer from '@/components/OfflineNotifyer.vue'
 import { setLastVisitNow } from '@/core/visitState.js'
 import { updateBadge } from '@/core/badgeService.js'
+import { getLastSync } from '@/core/syncState.js'
 
 const newsStore = useNewsStore()
 const { allNews } = storeToRefs(newsStore)
+const lastUpdatedText = ref('')
+let timer
 
 onMounted(() => {
   newsStore.init()
   newsStore.fetchNews()
   setLastVisitNow()
   updateBadge()
+  updateLastUpdatedText()
+  timer = setInterval(updateLastUpdatedText, 60_000)
 })
+onUnmounted(() => clearInterval(timer))
+
+function updateLastUpdatedText() {
+  let ts = getLastSync()
+  if (!ts) {
+    lastUpdatedText.value = ''
+    return
+  }
+
+  const diff = Date.now() - ts
+
+  if (diff < 60_000) {
+    lastUpdatedText.value = 'nyss'
+  } else if (diff < 60 * 60_000) {
+    lastUpdatedText.value = 'för ' + Math.floor(diff / 60_000) + ' min sedan'
+  } else {
+    lastUpdatedText.value = new Date(ts).toLocaleString()
+  }
+}
 </script>
 
 <template>
   <header>
-    <img alt="Logo" class="logo" src="@/assets/icons/logo.png" />
-    <div class="wrapper">
-      <h1>AX News</h1>
-      <h2>Nyheter från Åland</h2>
+    <div class="header-left">
+      <img alt="Logo" class="logo" src="@/assets/icons/logo.png" />
+      <div class="wrapper">
+        <h1>AX News</h1>
+        <h2>Nyheter från Åland</h2>
+      </div>
+    </div>
+    <div v-if="lastUpdatedText" class="last-updated">
+      Senast uppdaterad: {{ lastUpdatedText }}
     </div>
   </header>
   <hr />
@@ -36,19 +65,21 @@ onMounted(() => {
 
 <style scoped>
 header {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
   line-height: 1.5;
+  padding-right: calc(var(--section-gap) / 2);
 }
-
+.header-left {
+  display: flex;
+  align-items: flex-start; /* överkant */
+  gap: 0.75rem;
+}
 .logo {
   margin: 0 2rem 0 0;
   width: 50px;
   content: url('@/assets/icons/logo.png');
-}
-
-header {
-  display: flex;
-  place-items: center;
-  padding-right: calc(var(--section-gap) / 2);
 }
 hr {
   height: 2px;
@@ -63,6 +94,13 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+}
+.last-updated {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 0.7rem;
+  opacity: 0.7;
 }
 @media (prefers-color-scheme: dark) {
   .logo {

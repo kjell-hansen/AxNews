@@ -14,8 +14,8 @@ export async function syncNews() {
   await indexedDBService.saveNews(news)
   setLastSyncNow()
   await updateBadge()
-//  console.log((new Date).toLocaleString() ,'News synced:', news.length, 'items')
+  //  console.log((new Date).toLocaleString() ,'News synced:', news.length, 'items')
 }
 
 // gör tillgängligt för Service Worker
-self.syncNews = syncNews;
+self.syncNews = syncNews

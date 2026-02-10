@@ -14,7 +14,7 @@ const { allNews } = storeToRefs(newsStore)
 const lastUpdatedText = ref('')
 let timer
 const showSkeleton = ref(true)
-const MIN_SKELETON_TIME = 5000
+const MIN_SKELETON_TIME = 0 // 5000
 const fakeNews = [
   {
     id: 'skeleton-1',

@@ -4,6 +4,8 @@ import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
 import NewsItem from '@/components/NewsItem.vue'
 import OfflineNotifyer from '@/components/OfflineNotifyer.vue'
+import { setLastVisitNow } from '@/core/visitState.js'
+import { updateBadge } from '@/core/badgeService.js'
 
 const newsStore = useNewsStore()
 const { allNews } = storeToRefs(newsStore)
@@ -11,6 +13,8 @@ const { allNews } = storeToRefs(newsStore)
 onMounted(() => {
   newsStore.init()
   newsStore.fetchNews()
+  setLastVisitNow()
+  updateBadge()
 })
 </script>
 

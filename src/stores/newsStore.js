@@ -38,7 +38,7 @@ export const useNewsStore = defineStore('news', () => {
     // Kör var 30:e minut
     const intervalId = setInterval(
       async () => {
-        console.log('Tick, syncing news now.')
+        //console.log('Tick, syncing news now.')
         if (navigator.onLine) {
           await syncNews()
           allNews.value = (await indexedDBService.getAllNews()).sort(

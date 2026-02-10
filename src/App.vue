@@ -7,19 +7,52 @@ import OfflineNotifyer from '@/components/OfflineNotifyer.vue'
 import { setLastVisitNow } from '@/core/visitState.js'
 import { updateBadge } from '@/core/badgeService.js'
 import { getLastSync } from '@/core/syncState.js'
+import icon from '@/assets/icons/app-icon-image.png'
 
 const newsStore = useNewsStore()
 const { allNews } = storeToRefs(newsStore)
 const lastUpdatedText = ref('')
 let timer
+const showSkeleton = ref(true)
+const MIN_SKELETON_TIME = 5000
+const fakeNews = [
+  {
+    id: 'skeleton-1',
+    title: '[Header]',
+    image: icon,
+    excerpt: 'Message text, '.repeat(10),
+    isSkeleton: true,
+  },
+  {
+    id: 'skeleton-2',
+    title: '[Header]',
+    image: icon,
+    excerpt: 'Message text, '.repeat(10),
+    isSkeleton: true,
+  },
+  {
+    id: 'skeleton-3',
+    title: '[Header]',
+    image: icon,
+    excerpt: 'Message text, '.repeat(10),
+    isSkeleton: true,
+  },
+]
 
-onMounted(() => {
-  newsStore.init()
-  newsStore.fetchNews()
+function startSkeletonTimer() {
+  return new Promise((resolve) => {
+    setTimeout(resolve, MIN_SKELETON_TIME)
+  })
+}
+
+onMounted(async () => {
+  let skeletonTimer = startSkeletonTimer()
+
+  await Promise.all([newsStore.init(), skeletonTimer, newsStore.fetchNews(), updateBadge()])
   setLastVisitNow()
-  updateBadge()
   updateLastUpdatedText()
   timer = setInterval(updateLastUpdatedText, 60_000)
+  showSkeleton.value = false
 })
 onUnmounted(() => clearInterval(timer))
 
@@ -51,14 +84,17 @@ function updateLastUpdatedText() {
         <h2>Nyheter från Åland</h2>
       </div>
     </div>
-    <div v-if="lastUpdatedText" class="last-updated">
-      Senast uppdaterad: {{ lastUpdatedText }}
-    </div>
+    <div v-if="lastUpdatedText" class="last-updated">Senast uppdaterad: {{ lastUpdatedText }}</div>
   </header>
   <hr />
 
   <main>
-    <NewsItem v-for="news in allNews" :key="news.id" :newsItem="news" />
+    <template v-if="showSkeleton">
+      <NewsItem v-for="news in fakeNews" :key="news.id" :newsItem="news" />
+    </template>
+    <template v-else>
+      <NewsItem v-for="news in allNews" :key="news.id" :newsItem="news" />
+    </template>
   </main>
   <OfflineNotifyer />
 </template>

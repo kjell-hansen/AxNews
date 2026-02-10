@@ -24,19 +24,19 @@ function stripHtml(html) {
 </script>
 
 <template>
-  <div class="card">
+  <div :class="newsItem.isSkeleton ? 'skeleton' : ''" class="card">
     <header>
       <img
-        :alt="stripHtml(newsItem.imageTitle)"
+        :alt="stripHtml(newsItem.imageTitle ?? 'skeleton')"
         :src="newsItem.image"
-        :title="stripHtml(newsItem.imageTitle)"
+        :title="stripHtml(newsItem.imageTitle ?? 'skeleton')"
       />
       <h3>{{ newsItem.title }}</h3>
     </header>
     <p v-html="newsItem.excerpt" />
     <footer>
       <hr />
-      <p>{{ newsItem.author }}<br />{{ newsItem.date }}</p>
+      <p v-if="!newsItem.isSkeleton">{{ newsItem.author ?? '' }}<br />{{ newsItem.date ?? '' }}</p>
     </footer>
   </div>
 </template>
@@ -49,6 +49,10 @@ function stripHtml(html) {
   padding: 0.2rem;
   border: 1px solid var(--color-border);
   max-width: 20rem;
+}
+.skeleton {
+  background-color: var(--color-background-mute);
+  opacity: 30%;
 }
 .card:hover {
   box-shadow:
